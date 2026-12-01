@@ -1,0 +1,199 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weather & Air Quality Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="header-content">
+            <div>
+                <p class="header-label">WEATHER MONITORING SYSTEM</p>
+                <h1>Weather & Air Quality Dashboard</h1>
+                <p class="header-description">
+                    Monitor weather conditions and air quality forecasts
+                    in different Philippine cities.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="intro">
+            <h2>Dashboard Overview</h2>
+            <p>
+                Explore temperature, precipitation probability,
+                particulate matter, and air quality forecasts.
+            </p>
+        </section>
+
+        <!-- LOCATION AND TIME CONTROLS -->
+        <section class="controls">
+            <div class="control-group">
+                <label for="place">Select Location</label>
+                <select id="place">
+                    <option value="7.768014,122.580925">
+                        Ipil, Zamboanga Sibugay
+                    </option>
+
+                    <option value="6.91,122.08">
+                        Zamboanga City
+                    </option>
+
+                    <option value="7.07,125.61">
+                        Davao City
+                    </option>
+
+                    <option value="8.48,124.65">
+                        Cagayan de Oro City
+                    </option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label for="hours">Select Time Range</label>
+                <select id="hours">
+                    <option value="24">Next 24 Hours</option>
+                    <option value="48">Next 48 Hours</option>
+                    <option value="72" selected>Next 72 Hours</option>
+                </select>
+            </div>
+
+            <button id="updateBtn">
+                Update Dashboard
+            </button>
+        </section>
+
+        <!-- API STATUS -->
+        <div class="status-container">
+            <p id="status">
+                Waiting for weather and air quality data...
+            </p>
+        </div>
+
+        <!-- SUMMARY CARDS -->
+        <section class="summary-section">
+            <div class="section-heading">
+                <h2>Weather Summary</h2>
+                <p>Quick overview of the selected location</p>
+            </div>
+
+            <div class="summary-cards">
+
+                <div class="summary-card temperature-summary">
+                    <span class="summary-icon">🌡️</span>
+                    <h3>Temperature</h3>
+                    <p id="temperatureValue">-- °C</p>
+                    <small>Forecast temperature</small>
+                </div>
+
+                <div class="summary-card rain-summary">
+                    <span class="summary-icon">🌧️</span>
+                    <h3>Rain Probability</h3>
+                    <p id="rainValue">-- %</p>
+                    <small>Precipitation chance</small>
+                </div>
+
+                <div class="summary-card aqi-summary">
+                    <span class="summary-icon">🌫️</span>
+                    <h3>Air Quality Index</h3>
+                    <p id="aqiValue">--</p>
+                    <small>US AQI forecast</small>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CHARTS -->
+        <section class="charts-section">
+
+            <div class="section-heading">
+                <h2>Data Visualization</h2>
+                <p>Visual representation of forecast data</p>
+            </div>
+
+            <section class="charts">
+
+                <div class="chart-card">
+                    <h3>1. Hourly Temperature</h3>
+                    <p class="chart-description">
+                        Temperature changes over time (°C)
+                    </p>
+                    <div class="chart-wrapper">
+                        <canvas id="temperatureChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>2. Precipitation Probability</h3>
+                    <p class="chart-description">
+                        Chance of precipitation (%)
+                    </p>
+                    <div class="chart-wrapper">
+                        <canvas id="rainChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>3. Particulate Matter</h3>
+                    <p class="chart-description">
+                        PM2.5 and PM10 concentration (µg/m³)
+                    </p>
+                    <div class="chart-wrapper">
+                        <canvas id="particleChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>4. Air Quality Index</h3>
+                    <p class="chart-description">
+                        US Air Quality Index forecast
+                    </p>
+                    <div class="chart-wrapper">
+                        <canvas id="aqiChart"></canvas>
+                    </div>
+                </div>
+
+            </section>
+        </section>
+
+        <!-- DATA SOURCE -->
+        <section class="data-source">
+            <h2>About This Dashboard</h2>
+            <p>
+                This dashboard uses public weather and air quality
+                forecast data from Open-Meteo APIs.
+            </p>
+            <p>
+                Weather API: Open-Meteo Forecast API
+            </p>
+            <p>
+                Air Quality API: Open-Meteo Air Quality API
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>
+            Weather & Air Quality Dashboard |
+            Powered by Open-Meteo Public APIs
+        </p>
+        <p>For educational purposes only.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
