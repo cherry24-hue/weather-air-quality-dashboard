@@ -1,29 +1,369 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Weather & Air Quality Dashboard</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+    <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --bg: #090b10;
+            --panel: #121620;
+            --border: #252d3c;
+            --white: #f4f6fc;
+            --muted: #8994a8;
+            --blue: #6c9fff;
+            --purple: #a18aff;
+            --cyan: #57d5e5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background:
+                radial-gradient(ellipse at 80% 0%, #19213c 0%, transparent 35%),
+                var(--bg);
+            color: var(--white);
+            min-height: 100vh;
+        }
+
+        .dashboard-container {
+            width: min(1160px, 90%);
+            margin: auto;
+        }
+
+        .main-header {
+            padding: 58px 0 42px;
+            background: linear-gradient(115deg, #101522, #15172a, #101827);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-content {
+            width: min(1160px, 90%);
+            margin: auto;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #9ba9c1;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 23px;
+        }
+
+        .live-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #55d6a0;
+            box-shadow: 0 0 12px #55d6a0;
+        }
+
+        .main-header h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -1.8px;
+            margin-bottom: 15px;
+        }
+
+        .main-header h1 span { color: var(--blue); }
+
+        .header-description {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 620px;
+        }
+
+        .header-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .header-details span {
+            padding: 9px 13px;
+            color: #c2cce0;
+            background: #1a2030;
+            border: 1px solid #30394d;
+            border-radius: 8px;
+            font-size: 11px;
+        }
+
+        .intro { padding: 35px 0 20px; }
+
+        .eyebrow {
+            color: var(--blue);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+            margin-bottom: 9px;
+        }
+
+        .intro h2,
+        .section-heading h2 {
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .intro p,
+        .section-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: end;
+            gap: 17px;
+            padding: 23px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            margin: 10px 0 15px;
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            flex: 1;
+        }
+
+        label {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        select {
+            width: 100%;
+            padding: 13px;
+            color: var(--white);
+            background: #1a202c;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            font: inherit;
+            font-size: 13px;
+            outline: none;
+        }
+
+        select:focus { border-color: var(--blue); }
+
+        button {
+            padding: 13px 20px;
+            background: linear-gradient(110deg, #648df4, #4c9ff4);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.12);
+        }
+
+        .status-container {
+            padding: 8px 2px 25px;
+        }
+
+        #status {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .summary-section,
+        .charts-section { margin-top: 28px; }
+
+        .section-heading { margin-bottom: 18px; }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+        }
+
+        .summary-card {
+            background: linear-gradient(145deg, #171e2c, #111620);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 23px;
+            transition: .25s;
+        }
+
+        .summary-card:hover,
+        .chart-card:hover {
+            transform: translateY(-4px);
+            border-color: #526c9b;
+        }
+
+        .summary-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: #222d42;
+            border-radius: 12px;
+            font-size: 21px;
+            margin-bottom: 17px;
+        }
+
+        .summary-card h3 {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .summary-card p {
+            color: var(--white);
+            font-size: 30px;
+            font-weight: 800;
+            margin: 8px 0;
+        }
+
+        .summary-card small {
+            color: #758198;
+            font-size: 11px;
+        }
+
+        .charts {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .chart-card {
+            min-width: 0;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 23px;
+            transition: .25s;
+        }
+
+        .chart-card h3 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .chart-description {
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 20px;
+        }
+
+        .chart-wrapper {
+            width: 100%;
+            height: 260px;
+            position: relative;
+        }
+
+        .chart-wrapper canvas {
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        .data-source {
+            margin-top: 30px;
+            padding: 23px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+        }
+
+        .data-source h2 {
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .data-source p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 2;
+        }
+
+        footer {
+            margin-top: 45px;
+            padding: 25px 10px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            color: #758198;
+            font-size: 11px;
+            line-height: 2;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-container { width: 92%; }
+
+            .main-header { padding: 40px 0 30px; }
+
+            .summary-cards,
+            .charts { grid-template-columns: 1fr; }
+
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .control-group,
+            button { width: 100%; }
+
+            .chart-wrapper { height: 230px; }
+        }
+    </style>
 </head>
 
 <body>
 
     <header class="main-header">
         <div class="header-content">
-            <div>
-                <p class="header-label">WEATHER MONITORING SYSTEM</p>
-                <h1>Weather & Air Quality Dashboard</h1>
-                <p class="header-description">
-                    Monitor weather conditions and air quality forecasts
-                    in different Philippine cities.
-                </p>
+            <div class="header-top">
+                <span class="live-indicator"></span>
+                WEATHER & ENVIRONMENT
+            </div>
+
+            <h1>
+                Weather & Air Quality<br>
+                <span>Forecast Dashboard</span>
+            </h1>
+
+            <p class="header-description">
+                Explore weather patterns, rainfall forecasts, and air quality
+                conditions across selected cities in the Philippines.
+            </p>
+
+            <div class="header-details">
+                <span>🌡️ Weather Forecast</span>
+                <span>🌧️ Precipitation</span>
+                <span>🌫️ Air Quality</span>
             </div>
         </div>
     </header>
@@ -31,38 +371,30 @@
     <main class="dashboard-container">
 
         <section class="intro">
-            <h2>Dashboard Overview</h2>
+            <p class="eyebrow">OVERVIEW</p>
+            <h2>Environmental Overview</h2>
             <p>
-                Explore temperature, precipitation probability,
-                particulate matter, and air quality forecasts.
+                Monitor temperature, rainfall, particulate matter,
+                and air quality trends in one place.
             </p>
         </section>
 
-        <!-- LOCATION AND TIME CONTROLS -->
+        <!-- FORECAST CONTROLS -->
         <section class="controls">
             <div class="control-group">
-                <label for="place">Select Location</label>
+                <label for="place">📍 SELECT LOCATION</label>
                 <select id="place">
                     <option value="7.768014,122.580925">
                         Ipil, Zamboanga Sibugay
                     </option>
-
-                    <option value="6.91,122.08">
-                        Zamboanga City
-                    </option>
-
-                    <option value="7.07,125.61">
-                        Davao City
-                    </option>
-
-                    <option value="8.48,124.65">
-                        Cagayan de Oro City
-                    </option>
+                    <option value="6.91,122.08">Zamboanga City</option>
+                    <option value="7.07,125.61">Davao City</option>
+                    <option value="8.48,124.65">Cagayan de Oro City</option>
                 </select>
             </div>
 
             <div class="control-group">
-                <label for="hours">Select Time Range</label>
+                <label for="hours">🕒 FORECAST PERIOD</label>
                 <select id="hours">
                     <option value="24">Next 24 Hours</option>
                     <option value="48">Next 48 Hours</option>
@@ -70,42 +402,40 @@
                 </select>
             </div>
 
-            <button id="updateBtn">
-                Update Dashboard
-            </button>
+            <button id="updateBtn">↻ &nbsp; Update Dashboard</button>
         </section>
 
-        <!-- API STATUS -->
         <div class="status-container">
             <p id="status">
                 Waiting for weather and air quality data...
             </p>
         </div>
 
-        <!-- SUMMARY CARDS -->
+        <!-- SUMMARY -->
         <section class="summary-section">
             <div class="section-heading">
+                <p class="eyebrow">FORECAST SNAPSHOT</p>
                 <h2>Weather Summary</h2>
-                <p>Quick overview of the selected location</p>
+                <p>Quick overview of the selected forecast.</p>
             </div>
 
             <div class="summary-cards">
 
-                <div class="summary-card temperature-summary">
+                <div class="summary-card">
                     <span class="summary-icon">🌡️</span>
                     <h3>Temperature</h3>
                     <p id="temperatureValue">-- °C</p>
                     <small>Forecast temperature</small>
                 </div>
 
-                <div class="summary-card rain-summary">
+                <div class="summary-card">
                     <span class="summary-icon">🌧️</span>
                     <h3>Rain Probability</h3>
                     <p id="rainValue">-- %</p>
-                    <small>Precipitation chance</small>
+                    <small>Chance of precipitation</small>
                 </div>
 
-                <div class="summary-card aqi-summary">
+                <div class="summary-card">
                     <span class="summary-icon">🌫️</span>
                     <h3>Air Quality Index</h3>
                     <p id="aqiValue">--</p>
@@ -117,16 +447,16 @@
 
         <!-- CHARTS -->
         <section class="charts-section">
-
             <div class="section-heading">
-                <h2>Data Visualization</h2>
-                <p>Visual representation of forecast data</p>
+                <p class="eyebrow">DATA VISUALIZATION</p>
+                <h2>Forecast Analytics</h2>
+                <p>Visual analysis of weather and air quality trends.</p>
             </div>
 
             <section class="charts">
 
                 <div class="chart-card">
-                    <h3>1. Hourly Temperature</h3>
+                    <h3>🌡️ Hourly Temperature</h3>
                     <p class="chart-description">
                         Temperature changes over time (°C)
                     </p>
@@ -136,7 +466,7 @@
                 </div>
 
                 <div class="chart-card">
-                    <h3>2. Precipitation Probability</h3>
+                    <h3>🌧️ Precipitation Probability</h3>
                     <p class="chart-description">
                         Chance of precipitation (%)
                     </p>
@@ -146,7 +476,7 @@
                 </div>
 
                 <div class="chart-card">
-                    <h3>3. Particulate Matter</h3>
+                    <h3>🫧 Particulate Matter</h3>
                     <p class="chart-description">
                         PM2.5 and PM10 concentration (µg/m³)
                     </p>
@@ -156,7 +486,7 @@
                 </div>
 
                 <div class="chart-card">
-                    <h3>4. Air Quality Index</h3>
+                    <h3>🌍 Air Quality Index</h3>
                     <p class="chart-description">
                         US Air Quality Index forecast
                     </p>
@@ -168,30 +498,24 @@
             </section>
         </section>
 
-        <!-- DATA SOURCE -->
+        <!-- SOURCES -->
         <section class="data-source">
+            <p class="eyebrow">PROJECT INFORMATION</p>
             <h2>About This Dashboard</h2>
             <p>
                 This dashboard uses public weather and air quality
                 forecast data from Open-Meteo APIs.
             </p>
-            <p>
-                Weather API: Open-Meteo Forecast API
-            </p>
-            <p>
-                Air Quality API: Open-Meteo Air Quality API
-            </p>
+            <p>🌤️ Weather API: Open-Meteo Forecast API</p>
+            <p>🌫️ Air Quality API: Open-Meteo Air Quality API</p>
         </section>
 
-    </main>
+        <footer>
+            <p>Weather & Air Quality Dashboard</p>
+            <p>Powered by Open-Meteo Public APIs · For educational purposes only.</p>
+        </footer>
 
-    <footer>
-        <p>
-            Weather & Air Quality Dashboard |
-            Powered by Open-Meteo Public APIs
-        </p>
-        <p>For educational purposes only.</p>
-    </footer>
+    </main>
 
     <script src="script.js"></script>
 
