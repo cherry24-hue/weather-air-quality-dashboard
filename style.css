@@ -269,26 +269,6 @@ button:hover {
     height: 100% !important;
 }
 
-/* DATA SOURCE */
-
-.data-source {
-    margin-top: 30px;
-    padding: 23px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-}
-
-.data-source h2 {
-    font-size: 17px;
-    margin-bottom: 12px;
-}
-
-.data-source p {
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 2;
-}
 
 /* FOOTER */
 
