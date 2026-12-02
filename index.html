@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather & Air Quality Dashboard</title>
+    <title>ClimaTrack</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -58,25 +58,6 @@
             margin: auto;
         }
 
-        .header-top {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: #9ba9c1;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            margin-bottom: 23px;
-        }
-
-        .live-indicator {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #55d6a0;
-            box-shadow: 0 0 12px #55d6a0;
-        }
-
         .main-header h1 {
             font-size: clamp(30px, 5vw, 48px);
             font-weight: 800;
@@ -84,8 +65,6 @@
             letter-spacing: -1.8px;
             margin-bottom: 15px;
         }
-
-        .main-header h1 span { color: var(--blue); }
 
         .header-description {
             color: var(--muted);
@@ -291,24 +270,6 @@
             height: 100% !important;
         }
 
-        .data-source {
-            margin-top: 30px;
-            padding: 23px;
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 15px;
-        }
-
-        .data-source h2 {
-            font-size: 17px;
-            margin-bottom: 12px;
-        }
-
-        .data-source p {
-            color: var(--muted);
-            font-size: 12px;
-            line-height: 2;
-        }
 
         footer {
             margin-top: 45px;
@@ -345,15 +306,7 @@
 
     <header class="main-header">
         <div class="header-content">
-            <div class="header-top">
-                <span class="live-indicator"></span>
-                WEATHER & ENVIRONMENT
-            </div>
-
-            <h1>
-                Weather & Air Quality<br>
-                <span>Forecast Dashboard</span>
-            </h1>
+            <h1>ClimaTrack</h1>
 
             <p class="header-description">
                 Explore weather patterns, rainfall forecasts, and air quality
@@ -497,23 +450,6 @@
 
             </section>
         </section>
-
-        <!-- SOURCES -->
-        <section class="data-source">
-            <p class="eyebrow">PROJECT INFORMATION</p>
-            <h2>About This Dashboard</h2>
-            <p>
-                This dashboard uses public weather and air quality
-                forecast data from Open-Meteo APIs.
-            </p>
-            <p>🌤️ Weather API: Open-Meteo Forecast API</p>
-            <p>🌫️ Air Quality API: Open-Meteo Air Quality API</p>
-        </section>
-
-        <footer>
-            <p>Weather & Air Quality Dashboard</p>
-            <p>Powered by Open-Meteo Public APIs · For educational purposes only.</p>
-        </footer>
 
     </main>
 
